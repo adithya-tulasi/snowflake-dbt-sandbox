@@ -5,3 +5,5 @@ pharma_dbt/target/
 pharma_dbt/dbt_packages/
 pharma_dbt/logs/
 .env
+
+logs/
