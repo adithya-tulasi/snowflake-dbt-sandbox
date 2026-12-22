@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: fct_claims
+    description: "Incremental, clustered Gold Rx claims fact table"
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: claim_line_sk
+        data_type: varchar
+        constraints:
+          - type: not_null
+        tests:
+          - unique
+          - not_null
+      - name: claim_id
+        data_type: varchar
+        tests:
+          - not_null
+      - name: patient_id
+        data_type: varchar
+        tests:
+          - not_null
+      - name: drug_code
+        data_type: varchar
+        tests:
+          - not_null
+          - relationships:
+              to: ref('snp_drugs')
+              field: drug_code
+      - name: diagnosis_code
+        data_type: varchar
+        tests:
+          - not_null
+      - name: claim_amount
+        data_type: number(10,2)
+        tests:
+          - not_null
+      - name: fill_date
+        data_type: date
+        tests:
+          - not_null
+      - name: updated_at
+        data_type: timestamp_ntz
+      - name: dbt_updated_at
+        data_type: timestamp_ltz
